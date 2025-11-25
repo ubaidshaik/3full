@@ -1,0 +1,556 @@
+exp-3a:-
+Experiment a: Set up a basic React project using Create React App
+This experiment helps students set up their first React project and understand how React renders components.
+Aim:
+To create and run a basic React project using Create React App.
+Steps:
+1.	Open terminal/command prompt and navigate to desired folder (e.g., Desktop).
+2.	Run: npx create-react-app react-lab
+3.	Navigate to project folder: cd react-lab
+4.	Start project: npm start
+5.	Browser opens at http://localhost:3000 showing default React page.
+6.	Open project in VS Code: code .
+7.	Edit src/App.js with given code and save.
+8.	Browser auto-refreshes with updated content.
+Source Code:
+export default function App() {
+  return (
+    <div style={{padding:20}}>
+      <h1>Hello React!</h1>
+      <p>Setup successful!</p>
+    </div>
+  );
+}
+
+Result:
+Expected Output: A Webpage should display Hello React! Setup successful!
+
+
+exp-3b:-
+Experiment b: Implement routing between pages using React Router
+React Router allows single-page applications (SPAs) to have multiple views without reloading the page.
+Aim:
+To implement client-side routing using React Router.
+Steps:
+1.	Install React Router: npm install react-router-dom
+2.	In src/index.js, wrap App with BrowserRouter.
+(Code for Wrap App: replace index.js content with below code:
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import './index.css';
+import App from './App';
+import reportWebVitals from './reportWebVitals';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+
+reportWebVitals();
+
+3.	Create src/pages/Home.js, About.js, Contact.js with basic headings.
+Code for Home.js:
+import React from "react";
+function Home() {
+    return (
+        <div className="container">
+            <h1>Welcome to My React App</h1>
+            <p>
+                This is the Home Page. Explore React basics!
+            </p>
+        </div>
+    );
+}
+
+export default Home;
+
+	Code for About.js:
+import React from "react";
+function About() {
+    return (
+        <div className="container">
+            <h1>Welcome to About Page</h1>
+            <p>
+                This is the About Page. Explore React basics!
+            </p>
+        </div>
+    );
+}
+
+export default About;
+	Code for Contact.js:
+import React from "react";
+
+function Contact() {
+    return (
+        <div className="container">
+            <h1>Contact Us</h1>
+            <p>Email: myemail@mydomain.com</p>
+            <p>Mobile: 9191919191</p>
+            <p>You can contact us from any of above options</p>
+        </div>
+    );
+}
+
+export default Contact;
+
+4.	In src/App.js, import Routes, Route, Link from react-router-dom. (Code is below)
+5.	Add navigation links and define routes for Home, About, Contact.
+6.	Run npm start and verify navigation.
+Source Code:
+import { Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+export default function App() {
+  return (
+    <div>
+      <nav>
+        <Link to="/">Home</Link> | 
+        <Link to="/about">About</Link> | 
+        <Link to="/contact">Contact</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </div>
+  );
+}
+
+Result:
+Expected Output: The form should display webpage with Home, About, Contact menu items.
+
+
+
+exp-3c:-
+Sure bro! 😄
+Here is the same experiment written **more simply and easy to understand**, with a clean explanation and short code.
+
+---
+
+## 🎯 **Aim**
+
+To learn how to handle form input and submit data using **React State (useState hook)**.
+
+---
+
+## 🧰 **Tools Needed**
+
+* Node.js
+* Visual Studio Code
+* Web Browser (Chrome)
+
+---
+
+## 📌 **Before Starting**
+
+Make sure you have created a React project:
+
+```bash
+npx create-react-app statehooks
+cd statehooks
+npm start
+```
+
+It should run on **[http://localhost:3000](http://localhost:3000)**.
+
+---
+
+## 📝 **Steps**
+
+1. Open the folder in VS Code:
+
+   ```
+   code .
+   ```
+2. Go to `src` folder → create a folder named **components**.
+3. Inside `components`, create a file: **RegistrationForm.js**
+4. Import React and useState at the top.
+5. Create two states: name and email.
+6. Add two input boxes and store the typed values in state.
+7. On form submit, prevent page refresh and show the values in an alert.
+8. Render this component inside `App.js`.
+
+---
+
+## 💻 **Simple Source Code**
+
+### **RegistrationForm.js**
+
+```jsx
+import React, { useState } from "react";
+
+export default function RegistrationForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert(`Name: ${name}\nEmail: ${email}`);
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <h2>Registration Form</h2>
+
+      <input
+        type="text"
+        placeholder="Enter Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        required
+      />
+      <br /><br />
+
+      <input
+        type="email"
+        placeholder="Enter Email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+      <br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+```
+
+---
+
+### **App.js**
+
+```jsx
+import React from "react";
+import RegistrationForm from "./components/RegistrationForm";
+
+export default function App() {
+  return (
+    <div>
+      <h1>React Form Example</h1>
+      <RegistrationForm />
+    </div>
+  );
+}
+```
+
+---
+
+## ✅ **Output**
+
+* Type your name and email.
+* Press **Submit**.
+* An alert box shows the entered data.
+
+---
+
+If you want, I can also provide:
+
+* Styling version
+* Class component version
+* Validation example
+
+Just say **"give styled version"** 😎
+
+
+
+exp-3d:-
+Sure bro! 😄
+Here is a **very simple and easy-to-understand version** of the same experiment.
+
+---
+
+## 🎯 **Aim**
+
+To create a **Counter App** using **Redux Toolkit** and **React Redux** for global state management.
+
+---
+
+## 🧰 **Tools Required**
+
+* Node.js
+* VS Code
+* Chrome Browser
+
+---
+
+## 🪜 **Steps**
+
+1. Install Redux Toolkit and React Redux:
+
+   ```
+   npm install @reduxjs/toolkit react-redux
+   ```
+2. Create a folder `src/store/`
+3. Inside it, create `counterSlice.js` (holds counter logic)
+4. Create `store.js` (configures and creates store)
+5. Wrap `<App />` with `<Provider>` in `index.js` to connect Redux to React
+6. Create component `Counter.js` to display value and buttons
+7. Render `Counter` inside `App.js`
+
+---
+
+## 💻 **Simple Source Code**
+
+### **counterSlice.js**
+
+```js
+import { createSlice } from "@reduxjs/toolkit";
+
+const counterSlice = createSlice({
+  name: "counter",
+  initialState: { value: 0 },
+  reducers: {
+    increment: (state) => { state.value += 1; },
+    decrement: (state) => { state.value -= 1; },
+    reset: (state) => { state.value = 0; }
+  }
+});
+
+export const { increment, decrement, reset } = counterSlice.actions;
+export default counterSlice.reducer;
+```
+
+---
+
+### **store.js**
+
+```js
+import { configureStore } from "@reduxjs/toolkit";
+import counterReducer from "./counterSlice";
+
+export const store = configureStore({
+  reducer: {
+    counter: counterReducer
+  }
+});
+```
+
+---
+
+### **index.js**
+
+```jsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import { Provider } from "react-redux";
+import { store } from "./store/store";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <Provider store={store}>
+    <App />
+  </Provider>
+);
+```
+
+---
+
+### **Counter.js**
+
+```jsx
+import React from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { increment, decrement, reset } from "../store/counterSlice";
+
+export default function Counter() {
+  const value = useSelector((state) => state.counter.value);
+  const dispatch = useDispatch();
+
+  return (
+    <div>
+      <h2>Redux Counter</h2>
+      <h3>Value: {value}</h3>
+
+      <button onClick={() => dispatch(increment())}>+1</button>{" "}
+      <button onClick={() => dispatch(decrement())}>-1</button>{" "}
+      <button onClick={() => dispatch(reset())}>Reset</button>
+    </div>
+  );
+}
+```
+
+---
+
+### **App.js**
+
+```jsx
+import React from "react";
+import Counter from "./components/Counter";
+
+export default function App() {
+  return (
+    <div>
+      <h1>Redux Counter App</h1>
+      <Counter />
+    </div>
+  );
+}
+```
+
+---
+
+## 📌 **Explanation (Very Simple)**
+
+| Concept          | Meaning                                     |
+| ---------------- | ------------------------------------------- |
+| Redux Toolkit    | Easier way to create Redux state            |
+| createSlice()    | Creates reducer + actions in one            |
+| configureStore() | Creates the store to hold data              |
+| Provider         | Makes Redux store available to React        |
+| useSelector()    | Reads value from store                      |
+| useDispatch()    | Sends actions (increment, decrement, reset) |
+
+---
+
+## 🧾 **Output**
+
+A counter that shows a number and three buttons:
+
+* **+1** → increases value
+* **-1** → decreases value
+* **Reset** → sets value to 0
+
+---
+
+## 🏁 **Result**
+
+Counter app successfully built using **Redux Toolkit + React Redux**, demonstrating **global state management and action dispatching**.
+
+---
+
+If you want, I can also provide:
+✨ UI styled version
+✨ Explanation with diagram
+
+Just say **"bro give diagram"** 😊
+
+
+
+
+
+exp-3e:-
+Sure bro! 😄
+Here is the same experiment written **in a much simpler and easy-to-understand way**.
+
+---
+
+## 🎯 **Aim**
+
+To fetch data from an external API using **Axios** and display it in a React component.
+
+---
+
+## 🧰 **Tools Required**
+
+* Node.js
+* VS Code
+* Chrome browser
+
+---
+
+## 🪜 **Steps**
+
+1. Install Axios:
+
+   ```
+   npm install axios
+   ```
+2. Create `PostsList.js` inside `src/components/`
+3. Use `useState` to store posts
+4. Use `useEffect` to fetch data when the component loads
+5. Use Axios `get()` to call the API
+6. Display posts on the screen using `map()`
+7. Render `PostsList` inside `App.js`
+
+---
+
+## 💻 **Simple Source Code**
+
+### **PostsList.js**
+
+```jsx
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+export default function PostsList() {
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    axios.get("https://jsonplaceholder.typicode.com/posts?_limit=5")
+      .then(response => setPosts(response.data))
+      .catch(error => console.log(error));
+  }, []);
+
+  return (
+    <div>
+      <h3>Posts</h3>
+      <ul>
+        {posts.map(post => (
+          <li key={post.id}><b>{post.title}</b></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+```
+
+---
+
+### **App.js**
+
+```jsx
+import React from "react";
+import PostsList from "./components/PostsList";
+
+export default function App() {
+  return (
+    <div>
+      <h1>React Axios API Fetch Example</h1>
+      <PostsList />
+    </div>
+  );
+}
+```
+
+---
+
+## ✨ **Explanation in Simple Words**
+
+| Concept     | Meaning                                          |
+| ----------- | ------------------------------------------------ |
+| Axios       | Library used to call APIs                        |
+| useState()  | Stores data fetched from the API                 |
+| useEffect() | Runs code automatically when the component loads |
+| map()       | Loops through posts and displays them            |
+
+* When the page loads, Axios calls the API.
+* Data is stored in `posts` state.
+* `map()` displays titles inside list items.
+
+---
+
+## 📌 **Expected Output**
+
+A list of 5 post titles fetched from the API appears on the page.
+
+---
+
+## 🏁 **Result**
+
+Successfully fetched and displayed API data dynamically using **React + Axios + Hooks**.
+
+---
+
+If you want, I can also provide:
+
+* Loading & error handling version
+* Version with styling
+  Just say **"bro add loading and error"** 😊
